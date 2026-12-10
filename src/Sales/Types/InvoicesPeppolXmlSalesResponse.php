@@ -26,6 +26,12 @@ class InvoicesPeppolXmlSalesResponse extends JsonSerializableType
     public string $data;
 
     /**
+     * @var string $sha256
+     */
+    #[JsonProperty('sha256')]
+    public string $sha256;
+
+    /**
      * @var string $senderId
      */
     #[JsonProperty('senderId')]
@@ -42,6 +48,7 @@ class InvoicesPeppolXmlSalesResponse extends JsonSerializableType
      *   fileName: string,
      *   contentType: string,
      *   data: string,
+     *   sha256: string,
      *   senderId: string,
      *   receiverId: string,
      * } $values
@@ -52,6 +59,7 @@ class InvoicesPeppolXmlSalesResponse extends JsonSerializableType
         $this->fileName = $values['fileName'];
         $this->contentType = $values['contentType'];
         $this->data = $values['data'];
+        $this->sha256 = $values['sha256'];
         $this->senderId = $values['senderId'];
         $this->receiverId = $values['receiverId'];
     }
