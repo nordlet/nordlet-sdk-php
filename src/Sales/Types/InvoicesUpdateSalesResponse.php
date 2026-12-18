@@ -281,6 +281,12 @@ class InvoicesUpdateSalesResponse extends JsonSerializableType
     public ?string $orderNumber;
 
     /**
+     * @var ?InvoicesUpdateSalesResponseAdvanceOrder $advanceOrder The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+     */
+    #[JsonProperty('advanceOrder')]
+    public ?InvoicesUpdateSalesResponseAdvanceOrder $advanceOrder;
+
+    /**
      * @var ?string $issuedByName
      */
     #[JsonProperty('issuedByName')]
@@ -506,6 +512,7 @@ class InvoicesUpdateSalesResponse extends JsonSerializableType
      *   documentSeriesId?: ?string,
      *   seriesLabel?: ?string,
      *   orderNumber?: ?string,
+     *   advanceOrder?: ?InvoicesUpdateSalesResponseAdvanceOrder,
      *   issuedByName?: ?string,
      *   issuedByTitle?: ?string,
      *   receivedByName?: ?string,
@@ -580,6 +587,7 @@ class InvoicesUpdateSalesResponse extends JsonSerializableType
         $this->seriesLabel = $values['seriesLabel'] ?? null;
         $this->discountPercent = $values['discountPercent'];
         $this->orderNumber = $values['orderNumber'] ?? null;
+        $this->advanceOrder = $values['advanceOrder'] ?? null;
         $this->issuedByName = $values['issuedByName'] ?? null;
         $this->issuedByTitle = $values['issuedByTitle'] ?? null;
         $this->receivedByName = $values['receivedByName'] ?? null;

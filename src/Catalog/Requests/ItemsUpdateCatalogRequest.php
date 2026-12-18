@@ -220,6 +220,12 @@ class ItemsUpdateCatalogRequest extends JsonSerializableType
     public ?bool $isReturnable;
 
     /**
+     * @var ?bool $plAnnex15 True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)
+     */
+    #[JsonProperty('plAnnex15')]
+    public ?bool $plAnnex15;
+
+    /**
      * @var ?bool $commentRequired
      */
     #[JsonProperty('commentRequired')]
@@ -351,6 +357,7 @@ class ItemsUpdateCatalogRequest extends JsonSerializableType
      *   isFreePrice?: ?bool,
      *   externalId?: ?string,
      *   isReturnable?: ?bool,
+     *   plAnnex15?: ?bool,
      *   commentRequired?: ?bool,
      *   priceFrom?: ?DateTime,
      *   priceTo?: ?DateTime,
@@ -406,6 +413,7 @@ class ItemsUpdateCatalogRequest extends JsonSerializableType
         $this->isFreePrice = $values['isFreePrice'] ?? null;
         $this->externalId = $values['externalId'] ?? null;
         $this->isReturnable = $values['isReturnable'] ?? null;
+        $this->plAnnex15 = $values['plAnnex15'] ?? null;
         $this->commentRequired = $values['commentRequired'] ?? null;
         $this->priceFrom = $values['priceFrom'] ?? null;
         $this->priceTo = $values['priceTo'] ?? null;

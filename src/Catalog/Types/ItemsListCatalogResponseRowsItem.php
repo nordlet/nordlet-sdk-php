@@ -222,6 +222,12 @@ class ItemsListCatalogResponseRowsItem extends JsonSerializableType
     public bool $isReturnable;
 
     /**
+     * @var bool $plAnnex15
+     */
+    #[JsonProperty('plAnnex15')]
+    public bool $plAnnex15;
+
+    /**
      * @var bool $commentRequired
      */
     #[JsonProperty('commentRequired')]
@@ -340,6 +346,7 @@ class ItemsListCatalogResponseRowsItem extends JsonSerializableType
      *   alternativeUnits: array<ItemsListCatalogResponseRowsItemAlternativeUnitsItem>,
      *   isFreePrice: bool,
      *   isReturnable: bool,
+     *   plAnnex15: bool,
      *   commentRequired: bool,
      *   createdAt: DateTime,
      *   updatedAt: DateTime,
@@ -424,6 +431,7 @@ class ItemsListCatalogResponseRowsItem extends JsonSerializableType
         $this->isFreePrice = $values['isFreePrice'];
         $this->externalId = $values['externalId'] ?? null;
         $this->isReturnable = $values['isReturnable'];
+        $this->plAnnex15 = $values['plAnnex15'];
         $this->commentRequired = $values['commentRequired'];
         $this->priceFrom = $values['priceFrom'] ?? null;
         $this->priceTo = $values['priceTo'] ?? null;

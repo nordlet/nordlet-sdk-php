@@ -6,6 +6,7 @@ enum SubscriptionsCreateWebhooksRequestEventsItem: string
 {
     case AgreementInvoiceGenerated = "agreement.invoice_generated";
     case BankFeedSynced = "bank_feed.synced";
+    case DocumentCaptureKsefReceived = "document_capture.ksef_received";
     case DocumentCapturePeppolReceived = "document_capture.peppol_received";
     case FilingFailed = "filing.failed";
     case FilingRejected = "filing.rejected";
@@ -34,6 +35,9 @@ enum SubscriptionsCreateWebhooksRequestEventsItem: string
     case ReportFailed = "report.failed";
     case RevenueRecognitionModified = "revenue_recognition.modified";
     case RevenueRecognitionPosted = "revenue_recognition.posted";
+    case SaleInvoiceEinvoiceAccepted = "sale_invoice.einvoice_accepted";
+    case SaleInvoiceEinvoiceFailed = "sale_invoice.einvoice_failed";
+    case SaleInvoiceEinvoiceRejected = "sale_invoice.einvoice_rejected";
     case SaleInvoiceEinvoiceSent = "sale_invoice.einvoice_sent";
     case SaleInvoiceIssued = "sale_invoice.issued";
     case SaleInvoicePaid = "sale_invoice.paid";

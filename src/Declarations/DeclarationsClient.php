@@ -77,6 +77,8 @@ use Nordlet\Declarations\Requests\PlKsefReceivedListDeclarationsRequest;
 use Nordlet\Declarations\Types\PlKsefReceivedListDeclarationsResponse;
 use Nordlet\Declarations\Requests\PlKsefReceivedFetchDeclarationsRequest;
 use Nordlet\Declarations\Types\PlKsefReceivedFetchDeclarationsResponse;
+use Nordlet\Declarations\Requests\PlKsefReceivedSyncDeclarationsRequest;
+use Nordlet\Declarations\Types\PlKsefReceivedSyncDeclarationsResponse;
 use Nordlet\Declarations\Requests\PlKsefReceiptDeclarationsRequest;
 use Nordlet\Declarations\Types\PlKsefReceiptDeclarationsResponse;
 use Nordlet\Declarations\Requests\TaxAdjustmentsListDeclarationsRequest;
@@ -1707,7 +1709,7 @@ class DeclarationsClient
     }
 
     /**
-     * Generate the Polish JPK_V7M(3) file (VAT declaration with evidence) for a month, per the MF schema in force since February 2026. Amounts must already be in PLN; rows are marked BFK until a KSeF integration supplies invoice numbers. Review the warnings before submitting via e-dokumenty.mf.gov.pl.
+     * Generate the Polish JPK_V7M(3) file (VAT declaration with evidence) for a month, per the MF schema in force since February 2026. Amounts must already be in PLN; a row carries the KSeF number stored on its invoice (NrKSeF) and is marked BFK when the invoice has none. Review the warnings before submitting via e-dokumenty.mf.gov.pl.
      *
      * @param PlJpkV7MGenerateDeclarationsRequest $request
      * @param ?array{
@@ -1938,6 +1940,55 @@ class DeclarationsClient
                     return null;
                 }
                 return PlKsefReceivedFetchDeclarationsResponse::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            throw new NordletException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new NordletException(message: $e->getMessage(), previous: $e);
+        }
+        throw new NordletApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Run one step of the download of the invoices KSeF holds for this company as the buyer: a finished export package is read and each invoice in it is stored as a capture (`capture/documents/list`, provider `ksef`) with its draft and the matched supplier, or its KSeF number is written onto the registered purchase invoice of the same supplier and document number; then the next export is started from where the last one ended. `state` is `started` or `pending` while KSeF builds the package (call again later) and `done` when a package was read. The same step runs on a schedule for every company whose KSeF settings use the direct transport. The first run starts at the moment it runs; `from` starts the download at an earlier moment, at most 100 days back. Emits `document_capture.ksef_received` for each stored invoice. Answers 422 when KSeF is not set up with the direct transport.
+     *
+     * @param PlKsefReceivedSyncDeclarationsRequest $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?PlKsefReceivedSyncDeclarationsResponse
+     * @throws NordletException
+     * @throws NordletApiException
+     */
+    public function plKsefReceivedSync(PlKsefReceivedSyncDeclarationsRequest $request = new PlKsefReceivedSyncDeclarationsRequest(), ?array $options = null): ?PlKsefReceivedSyncDeclarationsResponse
+    {
+        $options = array_merge($this->options, $options ?? []);
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Production->value,
+                    path: "v1/declarations/pl/ksef/received/sync",
+                    method: HttpMethod::POST,
+                    body: $request,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return PlKsefReceivedSyncDeclarationsResponse::fromJson($json);
             }
         } catch (JsonException $e) {
             throw new NordletException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);

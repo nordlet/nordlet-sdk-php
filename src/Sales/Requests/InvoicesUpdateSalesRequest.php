@@ -9,6 +9,7 @@ use Nordlet\Core\Types\Date;
 use Nordlet\Sales\Types\InvoicesUpdateSalesRequestVatScheme;
 use Nordlet\Sales\Types\InvoicesUpdateSalesRequestLocale;
 use Nordlet\Sales\Types\InvoicesUpdateSalesRequestDeliveryAddress;
+use Nordlet\Sales\Types\InvoicesUpdateSalesRequestAdvanceOrder;
 use Nordlet\Sales\Types\InvoicesUpdateSalesRequestLinesItem;
 use Nordlet\Core\Types\ArrayType;
 
@@ -189,6 +190,12 @@ class InvoicesUpdateSalesRequest extends JsonSerializableType
     public ?InvoicesUpdateSalesRequestDeliveryAddress $deliveryAddress;
 
     /**
+     * @var ?InvoicesUpdateSalesRequestAdvanceOrder $advanceOrder The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+     */
+    #[JsonProperty('advanceOrder')]
+    public ?InvoicesUpdateSalesRequestAdvanceOrder $advanceOrder;
+
+    /**
      * @var ?array<InvoicesUpdateSalesRequestLinesItem> $lines
      */
     #[JsonProperty('lines'), ArrayType([InvoicesUpdateSalesRequestLinesItem::class])]
@@ -225,6 +232,7 @@ class InvoicesUpdateSalesRequest extends JsonSerializableType
      *   salesTaxPercent?: ?string,
      *   salesTaxJurisdiction?: ?string,
      *   deliveryAddress?: ?InvoicesUpdateSalesRequestDeliveryAddress,
+     *   advanceOrder?: ?InvoicesUpdateSalesRequestAdvanceOrder,
      *   lines?: ?array<InvoicesUpdateSalesRequestLinesItem>,
      * } $values
      */
@@ -260,6 +268,7 @@ class InvoicesUpdateSalesRequest extends JsonSerializableType
         $this->salesTaxPercent = $values['salesTaxPercent'] ?? null;
         $this->salesTaxJurisdiction = $values['salesTaxJurisdiction'] ?? null;
         $this->deliveryAddress = $values['deliveryAddress'] ?? null;
+        $this->advanceOrder = $values['advanceOrder'] ?? null;
         $this->lines = $values['lines'] ?? null;
     }
 }

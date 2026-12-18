@@ -10,6 +10,7 @@ use Nordlet\Core\Types\Date;
 use Nordlet\Sales\Types\InvoicesCreateSalesRequestVatScheme;
 use Nordlet\Sales\Types\InvoicesCreateSalesRequestLocale;
 use Nordlet\Sales\Types\InvoicesCreateSalesRequestDeliveryAddress;
+use Nordlet\Sales\Types\InvoicesCreateSalesRequestAdvanceOrder;
 use Nordlet\Sales\Types\InvoicesCreateSalesRequestLinesItem;
 use Nordlet\Core\Types\ArrayType;
 
@@ -214,6 +215,12 @@ class InvoicesCreateSalesRequest extends JsonSerializableType
     public ?InvoicesCreateSalesRequestDeliveryAddress $deliveryAddress;
 
     /**
+     * @var ?InvoicesCreateSalesRequestAdvanceOrder $advanceOrder The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+     */
+    #[JsonProperty('advanceOrder')]
+    public ?InvoicesCreateSalesRequestAdvanceOrder $advanceOrder;
+
+    /**
      * @var array<InvoicesCreateSalesRequestLinesItem> $lines
      */
     #[JsonProperty('lines'), ArrayType([InvoicesCreateSalesRequestLinesItem::class])]
@@ -255,6 +262,7 @@ class InvoicesCreateSalesRequest extends JsonSerializableType
      *   salesTaxPercent?: ?string,
      *   salesTaxJurisdiction?: ?string,
      *   deliveryAddress?: ?InvoicesCreateSalesRequestDeliveryAddress,
+     *   advanceOrder?: ?InvoicesCreateSalesRequestAdvanceOrder,
      * } $values
      */
     public function __construct(
@@ -293,6 +301,7 @@ class InvoicesCreateSalesRequest extends JsonSerializableType
         $this->salesTaxPercent = $values['salesTaxPercent'] ?? null;
         $this->salesTaxJurisdiction = $values['salesTaxJurisdiction'] ?? null;
         $this->deliveryAddress = $values['deliveryAddress'] ?? null;
+        $this->advanceOrder = $values['advanceOrder'] ?? null;
         $this->lines = $values['lines'];
     }
 }
