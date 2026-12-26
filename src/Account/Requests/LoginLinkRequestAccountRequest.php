@@ -40,6 +40,30 @@ class LoginLinkRequestAccountRequest extends JsonSerializableType
     public ?string $referralCode;
 
     /**
+     * @var ?string $promoCode
+     */
+    #[JsonProperty('promoCode')]
+    public ?string $promoCode;
+
+    /**
+     * @var ?string $utmSource
+     */
+    #[JsonProperty('utmSource')]
+    public ?string $utmSource;
+
+    /**
+     * @var ?string $utmMedium
+     */
+    #[JsonProperty('utmMedium')]
+    public ?string $utmMedium;
+
+    /**
+     * @var ?string $utmCampaign
+     */
+    #[JsonProperty('utmCampaign')]
+    public ?string $utmCampaign;
+
+    /**
      * @var ?value-of<LoginLinkRequestAccountRequestApp> $app
      */
     #[JsonProperty('app')]
@@ -52,6 +76,10 @@ class LoginLinkRequestAccountRequest extends JsonSerializableType
      *   acceptTerms?: ?bool,
      *   acceptDpa?: ?bool,
      *   referralCode?: ?string,
+     *   promoCode?: ?string,
+     *   utmSource?: ?string,
+     *   utmMedium?: ?string,
+     *   utmCampaign?: ?string,
      *   app?: ?value-of<LoginLinkRequestAccountRequestApp>,
      * } $values
      */
@@ -63,6 +91,10 @@ class LoginLinkRequestAccountRequest extends JsonSerializableType
         $this->acceptTerms = $values['acceptTerms'] ?? null;
         $this->acceptDpa = $values['acceptDpa'] ?? null;
         $this->referralCode = $values['referralCode'] ?? null;
+        $this->promoCode = $values['promoCode'] ?? null;
+        $this->utmSource = $values['utmSource'] ?? null;
+        $this->utmMedium = $values['utmMedium'] ?? null;
+        $this->utmCampaign = $values['utmCampaign'] ?? null;
         $this->app = $values['app'] ?? null;
     }
 }

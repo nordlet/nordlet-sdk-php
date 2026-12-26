@@ -263,6 +263,12 @@ class CompaniesCreateAccountRequest extends JsonSerializableType
     public ?bool $isSandbox;
 
     /**
+     * @var ?bool $seedSampleData When `isSandbox` is true, preload one sample customer, one consulting service item and one draft invoice so the sandbox is ready to explore immediately
+     */
+    #[JsonProperty('seedSampleData')]
+    public ?bool $seedSampleData;
+
+    /**
      * @var ?bool $cashBasis The company determines its profit on a cash basis (receipts and payments, in Germany the Einnahmenüberschussrechnung of § 4 Abs. 3 EStG); it gets the cash-basis returns in its filing calendar (immutable after creation)
      */
     #[JsonProperty('cashBasis')]
@@ -311,6 +317,7 @@ class CompaniesCreateAccountRequest extends JsonSerializableType
      *   countryCode?: ?value-of<CompaniesCreateAccountRequestCountryCode>,
      *   baseCurrency?: ?string,
      *   isSandbox?: ?bool,
+     *   seedSampleData?: ?bool,
      *   cashBasis?: ?bool,
      * } $values
      */
@@ -358,6 +365,7 @@ class CompaniesCreateAccountRequest extends JsonSerializableType
         $this->countryCode = $values['countryCode'] ?? null;
         $this->baseCurrency = $values['baseCurrency'] ?? null;
         $this->isSandbox = $values['isSandbox'] ?? null;
+        $this->seedSampleData = $values['seedSampleData'] ?? null;
         $this->cashBasis = $values['cashBasis'] ?? null;
     }
 }

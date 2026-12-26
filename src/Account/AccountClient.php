@@ -95,12 +95,16 @@ use Nordlet\Account\Requests\TableSettingsSetAccountRequest;
 use Nordlet\Account\Types\TableSettingsSetAccountResponse;
 use Nordlet\Account\Requests\TableSettingsListAccountRequest;
 use Nordlet\Account\Types\TableSettingsListAccountResponse;
+use Nordlet\Account\Requests\FeedbackSubmitAccountRequest;
+use Nordlet\Account\Types\FeedbackSubmitAccountResponse;
 use Nordlet\Account\Requests\OauthAuthorizeDescribeAccountRequest;
 use Nordlet\Account\Types\OauthAuthorizeDescribeAccountResponse;
 use Nordlet\Account\Requests\OauthAuthorizeApproveAccountRequest;
 use Nordlet\Account\Types\OauthAuthorizeApproveAccountResponse;
 use Nordlet\Account\Requests\OauthAuthorizeDenyAccountRequest;
 use Nordlet\Account\Types\OauthAuthorizeDenyAccountResponse;
+use Nordlet\Account\Requests\OauthProvidersAccountRequest;
+use Nordlet\Account\Types\OauthProvidersAccountResponse;
 use Nordlet\Account\Requests\TwoFactorGetAccountRequest;
 use Nordlet\Account\Types\TwoFactorGetAccountResponse;
 use Nordlet\Account\Requests\TwoFactorSetupAccountRequest;
@@ -151,7 +155,7 @@ class AccountClient
     }
 
     /**
-     * Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with `account/login-link/consume`. When an unused link was requested for the same address within the last minute, the call answers `sent` without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. `locale` sets the language of the e-mail and of the link; `app` set to `invoice` makes the link open the invoice app instead of the Nordlet app; `acceptTerms`, `acceptDpa` and `referralCode` are stored with the link and used when the address has no account yet.
+     * Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with `account/login-link/consume`. When an unused link was requested for the same address within the last minute, the call answers `sent` without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. `locale` sets the language of the e-mail and of the link; `app` set to `invoice` makes the link open the invoice app instead of the Nordlet app; `acceptTerms`, `acceptDpa`, `referralCode`, `promoCode`, `utmSource`, `utmMedium` and `utmCampaign` are stored with the link and used when the address has no account yet.
      *
      * @param LoginLinkRequestAccountRequest $request
      * @param ?array{
@@ -2209,6 +2213,55 @@ class AccountClient
     }
 
     /**
+     * Record product feedback, bug reports or workflow friction from the signed-in user, an API client or an MCP assistant. Optionally names the `operation` where the issue happened; when a company is selected, its id is stored with the report.
+     *
+     * @param FeedbackSubmitAccountRequest $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?FeedbackSubmitAccountResponse
+     * @throws NordletException
+     * @throws NordletApiException
+     */
+    public function feedbackSubmit(FeedbackSubmitAccountRequest $request, ?array $options = null): ?FeedbackSubmitAccountResponse
+    {
+        $options = array_merge($this->options, $options ?? []);
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Production->value,
+                    path: "v1/account/feedback/submit",
+                    method: HttpMethod::POST,
+                    body: $request,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return FeedbackSubmitAccountResponse::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            throw new NordletException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new NordletException(message: $e->getMessage(), previous: $e);
+        }
+        throw new NordletApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
      * Check an OAuth authorization request of an app that wants to connect to Nordlet (such as Claude) and return the name the app registered, the address the signed-in person is sent back to and the scopes asked for. Refused with 422 when the request is invalid: unknown app, redirect address not registered for it, no PKCE (S256), unknown scope or a resource other than the MCP server.
      *
      * @param OauthAuthorizeDescribeAccountRequest $request
@@ -2342,6 +2395,55 @@ class AccountClient
                     return null;
                 }
                 return OauthAuthorizeDenyAccountResponse::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            throw new NordletException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new NordletException(message: $e->getMessage(), previous: $e);
+        }
+        throw new NordletApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Return which social sign-in providers (Google and GitHub) are configured on this server.
+     *
+     * @param OauthProvidersAccountRequest $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?OauthProvidersAccountResponse
+     * @throws NordletException
+     * @throws NordletApiException
+     */
+    public function oauthProviders(OauthProvidersAccountRequest $request = new OauthProvidersAccountRequest(), ?array $options = null): ?OauthProvidersAccountResponse
+    {
+        $options = array_merge($this->options, $options ?? []);
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Production->value,
+                    path: "v1/account/oauth/providers",
+                    method: HttpMethod::POST,
+                    body: $request,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return OauthProvidersAccountResponse::fromJson($json);
             }
         } catch (JsonException $e) {
             throw new NordletException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
