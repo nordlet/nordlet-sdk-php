@@ -38,12 +38,26 @@ class RunsCreatePayrollResponseLinesItemAdditionsItem extends JsonSerializableTy
     public ?string $hours;
 
     /**
+     * @var ?string $periodFrom
+     */
+    #[JsonProperty('periodFrom')]
+    public ?string $periodFrom;
+
+    /**
+     * @var ?string $periodTo
+     */
+    #[JsonProperty('periodTo')]
+    public ?string $periodTo;
+
+    /**
      * @param array{
      *   name: string,
      *   amount: string,
      *   taxable: bool,
      *   paymentType?: ?string,
      *   hours?: ?string,
+     *   periodFrom?: ?string,
+     *   periodTo?: ?string,
      * } $values
      */
     public function __construct(
@@ -54,6 +68,8 @@ class RunsCreatePayrollResponseLinesItemAdditionsItem extends JsonSerializableTy
         $this->taxable = $values['taxable'];
         $this->paymentType = $values['paymentType'] ?? null;
         $this->hours = $values['hours'] ?? null;
+        $this->periodFrom = $values['periodFrom'] ?? null;
+        $this->periodTo = $values['periodTo'] ?? null;
     }
 
     /**

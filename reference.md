@@ -24596,6 +24596,342 @@ $client->declarations->esVerifactuDeclaracionResponsable(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;declarations-&gt;huTerminationCalculate($request) -> ?HuTerminationCalculateDeclarationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Calculates a Hungarian termination payroll settlement (Mt. 69-70. §, 77. §, 115-125. §, 136. § (3), 148-151. §): splits worked days and release-from-work-duties periods (felmentési idő) across calendar months and scheduled base-salary changes (e.g. a 1 January raise during a December-to-January notice period), adds the 6-month wage-supplement daily average, pro-rates unused annual leave for every open year and values it at the exit távolléti díj, computes statutory severance when applicable, and returns both a full tax preview on `payDate` (SZJA, TB, szocho or KIVA) and ready-to-pass `gross` + period-tagged `additions` (`periodFrom`/`periodTo`) for `payroll/runs/create` so the monthly 2608/2708 filing automatically splits 2608M-08 and 2608M-09-02 across insurance periods.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->declarations->huTerminationCalculate(
+    new HuTerminationCalculateDeclarationsRequest([
+        'employeeId' => 'employeeId',
+        'terminationDate' => new DateTime('2026-07-01'),
+        'payDate' => new DateTime('2026-07-01'),
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$employeeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$terminationType:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$terminationDate:** `DateTime` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$payDate:** `DateTime` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$noticeDate:** `?DateTime` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$releaseFrom:** `?DateTime` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$salaryChanges:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$childrenUnder16:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$disabledChildren:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$severanceMonths:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$includeWorkedPeriod:** `?bool` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;declarations-&gt;huTerminationCertificates($request) -> ?HuTerminationCertificatesDeclarationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Builds the Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs and leave balances: the unified Foglalkoztatási igazolás (Flt. 36/A. §, including the prior four calendar quarters TB contribution base), NAV Adatlap (Szja tv. 46. § (5)), Szabadság elszámolás (Mt. 115-125. §), period-separated Járulékigazolás (Tbj.), and Letiltási / tartozásmentességi igazolás (Vht. 78. §). Pass `includeHtml: true` to also receive a print-ready UTF-8 HTML document.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->declarations->huTerminationCertificates(
+    new HuTerminationCertificatesDeclarationsRequest([
+        'employeeId' => 'employeeId',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$employeeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$terminationDate:** `?DateTime` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$terminationType:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$taxYear:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$childrenUnder16:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$disabledChildren:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$paternityLeaveDays:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$parentalLeaveDays:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$unpaidLeaveOver30Days:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$garnishments:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$includeHtml:** `?bool` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;declarations-&gt;huKivaPreview($request) -> ?HuKivaPreviewDeclarationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Previews Hungarian KIVA (kisvállalati adó, Katv., 10% rate) figures for either a quarterly advance (`YYYY-Q1`..`YYYY-Q4`) or an annual settlement (`YYYY`) before generating the `26KIVA` ÁNYK XML via `declarations/calendar/submit`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->declarations->huKivaPreview(
+    new HuKivaPreviewDeclarationsRequest([
+        'period' => 'period',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$period:** `string` — Quarterly advance period (e.g. `2026-Q4`) or annual tax year (`2026`)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>$client-&gt;declarations-&gt;ieCt1Generate($request) -> ?IeCt1GenerateDeclarationsResponse</code></summary>
 <dl>
 <dd>

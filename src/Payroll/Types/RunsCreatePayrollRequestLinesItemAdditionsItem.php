@@ -4,6 +4,8 @@ namespace Nordlet\Payroll\Types;
 
 use Nordlet\Core\Json\JsonSerializableType;
 use Nordlet\Core\Json\JsonProperty;
+use DateTime;
+use Nordlet\Core\Types\Date;
 
 class RunsCreatePayrollRequestLinesItemAdditionsItem extends JsonSerializableType
 {
@@ -38,12 +40,26 @@ class RunsCreatePayrollRequestLinesItemAdditionsItem extends JsonSerializableTyp
     public ?string $hours;
 
     /**
+     * @var ?DateTime $periodFrom
+     */
+    #[JsonProperty('periodFrom'), Date(Date::TYPE_DATE)]
+    public ?DateTime $periodFrom;
+
+    /**
+     * @var ?DateTime $periodTo
+     */
+    #[JsonProperty('periodTo'), Date(Date::TYPE_DATE)]
+    public ?DateTime $periodTo;
+
+    /**
      * @param array{
      *   name: string,
      *   amount: string,
      *   taxable?: ?bool,
      *   paymentType?: ?string,
      *   hours?: ?string,
+     *   periodFrom?: ?DateTime,
+     *   periodTo?: ?DateTime,
      * } $values
      */
     public function __construct(
@@ -54,6 +70,8 @@ class RunsCreatePayrollRequestLinesItemAdditionsItem extends JsonSerializableTyp
         $this->taxable = $values['taxable'] ?? null;
         $this->paymentType = $values['paymentType'] ?? null;
         $this->hours = $values['hours'] ?? null;
+        $this->periodFrom = $values['periodFrom'] ?? null;
+        $this->periodTo = $values['periodTo'] ?? null;
     }
 
     /**
