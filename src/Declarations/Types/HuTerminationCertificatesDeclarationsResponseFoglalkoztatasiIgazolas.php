@@ -39,10 +39,10 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas exten
     public string $priorFourQuartersTotalBase;
 
     /**
-     * @var int $priorFourQuartersInsuredMonths
+     * @var float $priorFourQuartersInsuredMonths
      */
     #[JsonProperty('priorFourQuartersInsuredMonths')]
-    public int $priorFourQuartersInsuredMonths;
+    public float $priorFourQuartersInsuredMonths;
 
     /**
      * @var int $paternityLeaveDays
@@ -75,7 +75,7 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas exten
      *   employment: HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment,
      *   priorFourQuarters: array<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem>,
      *   priorFourQuartersTotalBase: string,
-     *   priorFourQuartersInsuredMonths: int,
+     *   priorFourQuartersInsuredMonths: float,
      *   paternityLeaveDays: int,
      *   parentalLeaveDays: int,
      *   unpaidLeaveOver30Days: int,

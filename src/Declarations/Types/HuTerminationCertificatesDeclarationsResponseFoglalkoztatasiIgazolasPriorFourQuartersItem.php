@@ -20,16 +20,16 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorF
     public string $contributionBase;
 
     /**
-     * @var int $insuredMonths
+     * @var float $insuredMonths
      */
     #[JsonProperty('insuredMonths')]
-    public int $insuredMonths;
+    public float $insuredMonths;
 
     /**
      * @param array{
      *   quarter: string,
      *   contributionBase: string,
-     *   insuredMonths: int,
+     *   insuredMonths: float,
      * } $values
      */
     public function __construct(

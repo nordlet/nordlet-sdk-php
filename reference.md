@@ -36817,6 +36817,47 @@ $client->hr->leaveBalancesList(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;hr-&gt;incapacityCertificatesTypes($request) -> ?IncapacityCertificatesTypesHrResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->hr->incapacityCertificatesTypes(
+    new IncapacityCertificatesTypesHrRequest([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>$client-&gt;hr-&gt;incapacityCertificatesCreate($request) -> ?IncapacityCertificatesCreateHrResponse</code></summary>
 <dl>
 <dd>
@@ -36829,7 +36870,7 @@ $client->hr->leaveBalancesList(
 <dl>
 <dd>
 
-Records a sick-leave certificate of an employee. Answers 422 when `toDate` is before `fromDate`. `payroll/runs/create` warns when a certificate covers working days of a month that has no timesheet.
+Records a typed incapacity or absence certificate of an employee. Pass `type` from `hr/incapacity-certificates/types` so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; `reason` is an optional human-readable note. Answers 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
 </dd>
 </dl>
 </dd>
@@ -36906,6 +36947,14 @@ $client->hr->incapacityCertificatesCreate(
 <dl>
 <dd>
 
+**$type:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **$reason:** `?string` 
     
 </dd>
@@ -36915,6 +36964,242 @@ $client->hr->incapacityCertificatesCreate(
 <dd>
 
 **$notes:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$referenceBaseOverride:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$subrogation:** `?bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$stateBenefitAmount:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$priorLinkedCertId:** `?string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;hr-&gt;incapacityCertificatesUpdate($request) -> ?IncapacityCertificatesUpdateHrResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates an existing incapacity certificate (for example to set its `type` from `hr/incapacity-certificates/types` or adjust its dates). Answers 404 when not found and 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->hr->incapacityCertificatesUpdate(
+    new IncapacityCertificatesUpdateHrRequest([
+        'id' => 'id',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$series:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$number:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$fromDate:** `?DateTime` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$toDate:** `?DateTime` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$type:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$reason:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$notes:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$referenceBaseOverride:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$subrogation:** `?bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$stateBenefitAmount:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$priorLinkedCertId:** `?string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;hr-&gt;incapacityCertificatesDelete($request) -> ?IncapacityCertificatesDeleteHrResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an incapacity certificate.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->hr->incapacityCertificatesDelete(
+    new IncapacityCertificatesDeleteHrRequest([
+        'id' => 'id',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` 
     
 </dd>
 </dl>
@@ -36938,7 +37223,7 @@ $client->hr->incapacityCertificatesCreate(
 <dl>
 <dd>
 
-Lists incapacity certificates; filterable by `employeeId` and `number`, sortable by `fromDate` and `number`.
+Lists incapacity certificates; filterable by `employeeId`, `number` and `type`, sortable by `fromDate` and `number`.
 </dd>
 </dl>
 </dd>
@@ -40301,6 +40586,153 @@ $client->payroll->paymentsExport(
 <dd>
 
 **$locale:** `?string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;payroll-&gt;terminationsCalculate($request) -> ?TerminationsCalculatePayrollResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing & exit certificate deadlines) for any supported Nordlet country.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->payroll->terminationsCalculate(
+    new TerminationsCalculatePayrollRequest([
+        'employeeId' => 'employeeId',
+        'terminationDate' => new DateTime('2026-07-01'),
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$employeeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$terminationDate:** `DateTime` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$unusedLeaveDays:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$leaveDivisorDays:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$severanceAmount:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$unworkedNoticeDays:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$payPeriodDays:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$statutoryRedundancyPay:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$yearsOfService:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$priorYearHolidayBase:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$currentYearHolidayBase:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$ytdSocialSecurityWages:** `?string` 
     
 </dd>
 </dl>
@@ -61399,7 +61831,7 @@ $client->account->companiesContext(
 <dl>
 <dd>
 
-Change the profile of the active company; owners and admins may call it. Only the fields sent are changed, and the nullable ones can be sent as null to clear them. `logo` stores a base64-encoded image as a file of the company and sets `logoFileId`. The country, base currency, sandbox flag and cash-basis flag are fixed at creation. Refused with 422 when, with the stored values, the company would have both `fiscalYearEndDay` and `fiscalYearWeekday`, or `fiscalYearWeekday` without `fiscalYearWeekRule`. `identifiers` replaces the stored set; an entry that is not an identifier of a company in the company's country or does not have its format is refused with 422. An API key changes the company named in the `x-nordlet-company` header, needs the `account:write` scope and the owner or admin role there, and may send only `code`, `vatCode`, `smeExemptionNumber`, `identifiers`, `legalForm`, `registryName`, `incorporatedOn`, `shareCapital`, `address`, `email`, `phone`, `accountsKeptBy`, `bookkeeperName`, `auditorName`, `auditorRegistrationNumber`, `auditRequired`; any other field is refused with 403.
+Change the profile of the active company; owners and admins may call it. Only the fields sent are changed, and the nullable ones can be sent as null to clear them. `logo` stores a base64-encoded image as a file of the company and sets `logoFileId`. The country, base currency, sandbox flag and cash-basis flag are fixed at creation. Refused with 422 when, with the stored values, the company would have both `fiscalYearEndDay` and `fiscalYearWeekday`, or `fiscalYearWeekday` without `fiscalYearWeekRule`. `identifiers` replaces the stored set; an entry that is not an identifier of a company in the company's country or does not have its format is refused with 422. An API key changes the company named in the `x-nordlet-company` header, needs the `account:admin` scope and the owner or admin role there, and may send only `code`, `vatCode`, `smeExemptionNumber`, `identifiers`, `filingOptions`, `legalForm`, `registryName`, `incorporatedOn`, `shareCapital`, `address`, `email`, `phone`, `accountsKeptBy`, `bookkeeperName`, `auditorName`, `auditorRegistrationNumber`, `auditRequired`; any other field is refused with 403.
 </dd>
 </dl>
 </dd>

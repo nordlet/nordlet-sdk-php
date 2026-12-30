@@ -41,8 +41,14 @@ use Nordlet\Hr\Requests\LeaveBalancesSetHrRequest;
 use Nordlet\Hr\Types\LeaveBalancesSetHrResponse;
 use Nordlet\Hr\Requests\LeaveBalancesListHrRequest;
 use Nordlet\Hr\Types\LeaveBalancesListHrResponse;
+use Nordlet\Hr\Requests\IncapacityCertificatesTypesHrRequest;
+use Nordlet\Hr\Types\IncapacityCertificatesTypesHrResponse;
 use Nordlet\Hr\Requests\IncapacityCertificatesCreateHrRequest;
 use Nordlet\Hr\Types\IncapacityCertificatesCreateHrResponse;
+use Nordlet\Hr\Requests\IncapacityCertificatesUpdateHrRequest;
+use Nordlet\Hr\Types\IncapacityCertificatesUpdateHrResponse;
+use Nordlet\Hr\Requests\IncapacityCertificatesDeleteHrRequest;
+use Nordlet\Hr\Types\IncapacityCertificatesDeleteHrResponse;
 use Nordlet\Hr\Requests\IncapacityCertificatesListHrRequest;
 use Nordlet\Hr\Types\IncapacityCertificatesListHrResponse;
 use Nordlet\Hr\Requests\PerDiemRatesCreateHrRequest;
@@ -854,7 +860,56 @@ class HrClient
     }
 
     /**
-     * Records a sick-leave certificate of an employee. Answers 422 when `toDate` is before `fromDate`. `payroll/runs/create` warns when a certificate covers working days of a month that has no timesheet.
+     * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+     *
+     * @param IncapacityCertificatesTypesHrRequest $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?IncapacityCertificatesTypesHrResponse
+     * @throws NordletException
+     * @throws NordletApiException
+     */
+    public function incapacityCertificatesTypes(IncapacityCertificatesTypesHrRequest $request = new IncapacityCertificatesTypesHrRequest(), ?array $options = null): ?IncapacityCertificatesTypesHrResponse
+    {
+        $options = array_merge($this->options, $options ?? []);
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Production->value,
+                    path: "v1/hr/incapacity-certificates/types",
+                    method: HttpMethod::POST,
+                    body: $request,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return IncapacityCertificatesTypesHrResponse::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            throw new NordletException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new NordletException(message: $e->getMessage(), previous: $e);
+        }
+        throw new NordletApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Records a typed incapacity or absence certificate of an employee. Pass `type` from `hr/incapacity-certificates/types` so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; `reason` is an optional human-readable note. Answers 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
      *
      * @param IncapacityCertificatesCreateHrRequest $request
      * @param ?array{
@@ -903,7 +958,105 @@ class HrClient
     }
 
     /**
-     * Lists incapacity certificates; filterable by `employeeId` and `number`, sortable by `fromDate` and `number`.
+     * Updates an existing incapacity certificate (for example to set its `type` from `hr/incapacity-certificates/types` or adjust its dates). Answers 404 when not found and 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
+     *
+     * @param IncapacityCertificatesUpdateHrRequest $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?IncapacityCertificatesUpdateHrResponse
+     * @throws NordletException
+     * @throws NordletApiException
+     */
+    public function incapacityCertificatesUpdate(IncapacityCertificatesUpdateHrRequest $request, ?array $options = null): ?IncapacityCertificatesUpdateHrResponse
+    {
+        $options = array_merge($this->options, $options ?? []);
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Production->value,
+                    path: "v1/hr/incapacity-certificates/update",
+                    method: HttpMethod::POST,
+                    body: $request,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return IncapacityCertificatesUpdateHrResponse::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            throw new NordletException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new NordletException(message: $e->getMessage(), previous: $e);
+        }
+        throw new NordletApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Deletes an incapacity certificate.
+     *
+     * @param IncapacityCertificatesDeleteHrRequest $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?IncapacityCertificatesDeleteHrResponse
+     * @throws NordletException
+     * @throws NordletApiException
+     */
+    public function incapacityCertificatesDelete(IncapacityCertificatesDeleteHrRequest $request, ?array $options = null): ?IncapacityCertificatesDeleteHrResponse
+    {
+        $options = array_merge($this->options, $options ?? []);
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Production->value,
+                    path: "v1/hr/incapacity-certificates/delete",
+                    method: HttpMethod::POST,
+                    body: $request,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return IncapacityCertificatesDeleteHrResponse::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            throw new NordletException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new NordletException(message: $e->getMessage(), previous: $e);
+        }
+        throw new NordletApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Lists incapacity certificates; filterable by `employeeId`, `number` and `type`, sortable by `fromDate` and `number`.
      *
      * @param IncapacityCertificatesListHrRequest $request
      * @param ?array{

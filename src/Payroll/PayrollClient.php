@@ -41,6 +41,8 @@ use Nordlet\Payroll\Requests\RunsCancelPayrollRequest;
 use Nordlet\Payroll\Types\RunsCancelPayrollResponse;
 use Nordlet\Payroll\Requests\PaymentsExportPayrollRequest;
 use Nordlet\Payroll\Types\PaymentsExportPayrollResponse;
+use Nordlet\Payroll\Requests\TerminationsCalculatePayrollRequest;
+use Nordlet\Payroll\Types\TerminationsCalculatePayrollResponse;
 
 class PayrollClient
 {
@@ -800,6 +802,55 @@ class PayrollClient
                     return null;
                 }
                 return PaymentsExportPayrollResponse::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            throw new NordletException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new NordletException(message: $e->getMessage(), previous: $e);
+        }
+        throw new NordletApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing & exit certificate deadlines) for any supported Nordlet country.
+     *
+     * @param TerminationsCalculatePayrollRequest $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?TerminationsCalculatePayrollResponse
+     * @throws NordletException
+     * @throws NordletApiException
+     */
+    public function terminationsCalculate(TerminationsCalculatePayrollRequest $request, ?array $options = null): ?TerminationsCalculatePayrollResponse
+    {
+        $options = array_merge($this->options, $options ?? []);
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Production->value,
+                    path: "v1/payroll/terminations/calculate",
+                    method: HttpMethod::POST,
+                    body: $request,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return TerminationsCalculatePayrollResponse::fromJson($json);
             }
         } catch (JsonException $e) {
             throw new NordletException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);

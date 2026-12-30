@@ -46,6 +46,12 @@ class IncapacityCertificatesCreateHrResponse extends JsonSerializableType
     public DateTime $toDate;
 
     /**
+     * @var ?string $type
+     */
+    #[JsonProperty('type')]
+    public ?string $type;
+
+    /**
      * @var ?string $reason
      */
     #[JsonProperty('reason')]
@@ -58,15 +64,44 @@ class IncapacityCertificatesCreateHrResponse extends JsonSerializableType
     public ?string $notes;
 
     /**
+     * @var ?string $referenceBaseOverride
+     */
+    #[JsonProperty('referenceBaseOverride')]
+    public ?string $referenceBaseOverride;
+
+    /**
+     * @var bool $subrogation
+     */
+    #[JsonProperty('subrogation')]
+    public bool $subrogation;
+
+    /**
+     * @var ?string $stateBenefitAmount
+     */
+    #[JsonProperty('stateBenefitAmount')]
+    public ?string $stateBenefitAmount;
+
+    /**
+     * @var ?string $priorLinkedCertId
+     */
+    #[JsonProperty('priorLinkedCertId')]
+    public ?string $priorLinkedCertId;
+
+    /**
      * @param array{
      *   id: string,
      *   employeeId: string,
      *   number: string,
      *   fromDate: DateTime,
      *   toDate: DateTime,
+     *   subrogation: bool,
      *   series?: ?string,
+     *   type?: ?string,
      *   reason?: ?string,
      *   notes?: ?string,
+     *   referenceBaseOverride?: ?string,
+     *   stateBenefitAmount?: ?string,
+     *   priorLinkedCertId?: ?string,
      * } $values
      */
     public function __construct(
@@ -78,8 +113,13 @@ class IncapacityCertificatesCreateHrResponse extends JsonSerializableType
         $this->number = $values['number'];
         $this->fromDate = $values['fromDate'];
         $this->toDate = $values['toDate'];
+        $this->type = $values['type'] ?? null;
         $this->reason = $values['reason'] ?? null;
         $this->notes = $values['notes'] ?? null;
+        $this->referenceBaseOverride = $values['referenceBaseOverride'] ?? null;
+        $this->subrogation = $values['subrogation'];
+        $this->stateBenefitAmount = $values['stateBenefitAmount'] ?? null;
+        $this->priorLinkedCertId = $values['priorLinkedCertId'] ?? null;
     }
 
     /**
