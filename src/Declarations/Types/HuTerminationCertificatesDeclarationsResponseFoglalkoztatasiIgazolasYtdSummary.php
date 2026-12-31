@@ -14,6 +14,18 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSum
     public int $taxYear;
 
     /**
+     * @var ?string $insurancePeriodStart
+     */
+    #[JsonProperty('insurancePeriodStart')]
+    public ?string $insurancePeriodStart;
+
+    /**
+     * @var ?string $insurancePeriodEnd
+     */
+    #[JsonProperty('insurancePeriodEnd')]
+    public ?string $insurancePeriodEnd;
+
+    /**
      * @var string $grossIncome
      */
     #[JsonProperty('grossIncome')]
@@ -38,6 +50,18 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSum
     public string $withheldTb;
 
     /**
+     * @var string $otherPeriodContributionBase
+     */
+    #[JsonProperty('otherPeriodContributionBase')]
+    public string $otherPeriodContributionBase;
+
+    /**
+     * @var string $otherPeriodWithheldTb
+     */
+    #[JsonProperty('otherPeriodWithheldTb')]
+    public string $otherPeriodWithheldTb;
+
+    /**
      * @var string $familyContributionRelief
      */
     #[JsonProperty('familyContributionRelief')]
@@ -56,18 +80,26 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSum
      *   withheldSzja: string,
      *   contributionBase: string,
      *   withheldTb: string,
+     *   otherPeriodContributionBase: string,
+     *   otherPeriodWithheldTb: string,
      *   familyContributionRelief: string,
      *   payableTb: string,
+     *   insurancePeriodStart?: ?string,
+     *   insurancePeriodEnd?: ?string,
      * } $values
      */
     public function __construct(
         array $values,
     ) {
         $this->taxYear = $values['taxYear'];
+        $this->insurancePeriodStart = $values['insurancePeriodStart'] ?? null;
+        $this->insurancePeriodEnd = $values['insurancePeriodEnd'] ?? null;
         $this->grossIncome = $values['grossIncome'];
         $this->withheldSzja = $values['withheldSzja'];
         $this->contributionBase = $values['contributionBase'];
         $this->withheldTb = $values['withheldTb'];
+        $this->otherPeriodContributionBase = $values['otherPeriodContributionBase'];
+        $this->otherPeriodWithheldTb = $values['otherPeriodWithheldTb'];
         $this->familyContributionRelief = $values['familyContributionRelief'];
         $this->payableTb = $values['payableTb'];
     }

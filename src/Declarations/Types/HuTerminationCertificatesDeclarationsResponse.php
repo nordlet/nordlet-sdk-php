@@ -71,6 +71,12 @@ class HuTerminationCertificatesDeclarationsResponse extends JsonSerializableType
     public HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolas $letiltasiIgazolas;
 
     /**
+     * @var HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap $tartasiKotelezettsegAdatlap
+     */
+    #[JsonProperty('tartasiKotelezettsegAdatlap')]
+    public HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap $tartasiKotelezettsegAdatlap;
+
+    /**
      * @var ?string $html
      */
     #[JsonProperty('html')]
@@ -100,6 +106,7 @@ class HuTerminationCertificatesDeclarationsResponse extends JsonSerializableType
      *   szabadsagElszamolas: HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolas,
      *   jarulekIgazolas: HuTerminationCertificatesDeclarationsResponseJarulekIgazolas,
      *   letiltasiIgazolas: HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolas,
+     *   tartasiKotelezettsegAdatlap: HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap,
      *   warnings: array<string>,
      *   source: string,
      *   html?: ?string,
@@ -118,6 +125,7 @@ class HuTerminationCertificatesDeclarationsResponse extends JsonSerializableType
         $this->szabadsagElszamolas = $values['szabadsagElszamolas'];
         $this->jarulekIgazolas = $values['jarulekIgazolas'];
         $this->letiltasiIgazolas = $values['letiltasiIgazolas'];
+        $this->tartasiKotelezettsegAdatlap = $values['tartasiKotelezettsegAdatlap'];
         $this->html = $values['html'] ?? null;
         $this->warnings = $values['warnings'];
         $this->source = $values['source'];

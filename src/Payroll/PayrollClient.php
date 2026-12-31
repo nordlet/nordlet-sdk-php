@@ -29,6 +29,8 @@ use Nordlet\Payroll\Requests\RunsCreatePayrollRequest;
 use Nordlet\Payroll\Types\RunsCreatePayrollResponse;
 use Nordlet\Payroll\Requests\RunsGetPayrollRequest;
 use Nordlet\Payroll\Types\RunsGetPayrollResponse;
+use Nordlet\Payroll\Requests\RunsPayslipPdfPayrollRequest;
+use Nordlet\Payroll\Types\RunsPayslipPdfPayrollResponse;
 use Nordlet\Payroll\Requests\RunsListPayrollRequest;
 use Nordlet\Payroll\Types\RunsListPayrollResponse;
 use Nordlet\Payroll\Requests\LinesAttendancePayrollRequest;
@@ -508,6 +510,55 @@ class PayrollClient
                     return null;
                 }
                 return RunsGetPayrollResponse::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            throw new NordletException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new NordletException(message: $e->getMessage(), previous: $e);
+        }
+        throw new NordletApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Renders detailed PDF payslips (bérlap / bérjegyzék) for a payroll run: either for a single employee (`employeeId`) or combined into one multi-page PDF for the entire company (omit `employeeId`). Works on both `draft` (pre-approval review without posting to accounting, clearly marked as DRAFT) and `approved` runs. When a line includes multi-month `periodFrom`/`periodTo` additions (such as a cross-year termination settlement paid in one run), each payslip automatically displays the per-period breakdown (gross, income tax, employee contributions, employer taxes, and net pay per month) alongside combined totals. Returns base64-encoded PDF in `data` plus structured `pages[].periodBreakdowns`.
+     *
+     * @param RunsPayslipPdfPayrollRequest $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?RunsPayslipPdfPayrollResponse
+     * @throws NordletException
+     * @throws NordletApiException
+     */
+    public function runsPayslipPdf(RunsPayslipPdfPayrollRequest $request, ?array $options = null): ?RunsPayslipPdfPayrollResponse
+    {
+        $options = array_merge($this->options, $options ?? []);
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Production->value,
+                    path: "v1/payroll/runs/payslip-pdf",
+                    method: HttpMethod::POST,
+                    body: $request,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return RunsPayslipPdfPayrollResponse::fromJson($json);
             }
         } catch (JsonException $e) {
             throw new NordletException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);

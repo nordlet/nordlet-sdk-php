@@ -20,16 +20,30 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploy
     public ?string $taxNumber;
 
     /**
+     * @var ?string $teaorCode
+     */
+    #[JsonProperty('teaorCode')]
+    public ?string $teaorCode;
+
+    /**
      * @var ?string $address
      */
     #[JsonProperty('address')]
     public ?string $address;
 
     /**
+     * @var ?HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor $predecessor
+     */
+    #[JsonProperty('predecessor')]
+    public ?HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor $predecessor;
+
+    /**
      * @param array{
      *   name: string,
      *   taxNumber?: ?string,
+     *   teaorCode?: ?string,
      *   address?: ?string,
+     *   predecessor?: ?HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor,
      * } $values
      */
     public function __construct(
@@ -37,7 +51,9 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploy
     ) {
         $this->name = $values['name'];
         $this->taxNumber = $values['taxNumber'] ?? null;
+        $this->teaorCode = $values['teaorCode'] ?? null;
         $this->address = $values['address'] ?? null;
+        $this->predecessor = $values['predecessor'] ?? null;
     }
 
     /**

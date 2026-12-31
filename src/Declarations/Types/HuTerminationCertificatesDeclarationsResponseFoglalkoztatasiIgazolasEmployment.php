@@ -16,6 +16,18 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploy
     public ?string $contractNo;
 
     /**
+     * @var ?value-of<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType> $contractType
+     */
+    #[JsonProperty('contractType')]
+    public ?string $contractType;
+
+    /**
+     * @var string $employmentTypeLabel
+     */
+    #[JsonProperty('employmentTypeLabel')]
+    public string $employmentTypeLabel;
+
+    /**
      * @var string $employmentCode
      */
     #[JsonProperty('employmentCode')]
@@ -59,9 +71,11 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploy
 
     /**
      * @param array{
+     *   employmentTypeLabel: string,
      *   employmentCode: string,
      *   endDate: DateTime,
      *   contractNo?: ?string,
+     *   contractType?: ?value-of<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType>,
      *   positionTitle?: ?string,
      *   feor?: ?string,
      *   weeklyHours?: ?string,
@@ -73,6 +87,8 @@ class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploy
         array $values,
     ) {
         $this->contractNo = $values['contractNo'] ?? null;
+        $this->contractType = $values['contractType'] ?? null;
+        $this->employmentTypeLabel = $values['employmentTypeLabel'];
         $this->employmentCode = $values['employmentCode'];
         $this->positionTitle = $values['positionTitle'] ?? null;
         $this->feor = $values['feor'] ?? null;
